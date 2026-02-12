@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_content_case_study_categories",
+  "info": {
+    "name": "case-study-category",
+    "displayName": "Case Study Category",
+    "icon": "folder",
+    "description": "Case Study category component"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "color": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}
+
