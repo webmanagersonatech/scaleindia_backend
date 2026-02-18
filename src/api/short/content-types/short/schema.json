@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shorts",
+  "info": {
+    "singularName": "short",
+    "pluralName": "shorts",
+    "displayName": "Short"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Title": {
+      "type": "text",
+      "maxLength": 50,
+      "required": true
+    },
+    "youtubeId": {
+      "type": "string",
+      "required": true
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "isActive": {
+      "type": "boolean"
+    }
+  }
+}

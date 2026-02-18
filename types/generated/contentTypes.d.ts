@@ -1281,6 +1281,41 @@ export interface ApiProgramProgram extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiShortShort extends Struct.CollectionTypeSchema {
+  collectionName: 'shorts';
+  info: {
+    displayName: 'Short';
+    pluralName: 'shorts';
+    singularName: 'short';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    isActive: Schema.Attribute.Boolean;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::short.short'> &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    thumbnail: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    Title: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 50;
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    youtubeId: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ApiTestimonialSectionTestimonialSection
   extends Struct.CollectionTypeSchema {
   collectionName: 'testimonial_sections';
@@ -1905,6 +1940,7 @@ declare module '@strapi/strapi' {
       'api::key-highlight-section.key-highlight-section': ApiKeyHighlightSectionKeyHighlightSection;
       'api::partnership-section.partnership-section': ApiPartnershipSectionPartnershipSection;
       'api::program.program': ApiProgramProgram;
+      'api::short.short': ApiShortShort;
       'api::testimonial-section.testimonial-section': ApiTestimonialSectionTestimonialSection;
       'api::value-proposition.value-proposition': ApiValuePropositionValueProposition;
       'plugin::content-releases.release': PluginContentReleasesRelease;
